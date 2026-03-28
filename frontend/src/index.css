@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════
+   PhysicaQuant — Global Styles
+   ═══════════════════════════════════════════ */
+
+/* ─── Base Reset ─── */
+:root {
+  --bg-primary: #030712;
+  --bg-secondary: #0a0f1e;
+  --glass-bg: rgba(17, 24, 39, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --quantum-glow: rgba(40, 146, 255, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-primary);
+  color: #e5e7eb;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ─── Glassmorphism Cards ─── */
+@layer components {
+  .glass-card {
+    @apply rounded-2xl border border-white/[0.08] backdrop-blur-xl;
+    background: var(--glass-bg);
+    box-shadow:
+      0 4px 6px -1px rgba(0, 0, 0, 0.3),
+      0 2px 4px -2px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+  .glass-card-hover:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow:
+      0 8px 25px -5px rgba(0, 0, 0, 0.4),
+      0 4px 10px -4px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transform: translateY(-1px);
+  }
+
+  /* ─── Gradient Text ─── */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #2892ff, #a855f7, #10b981);
+  }
+
+  .gradient-text-quantum {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #51b0ff, #2892ff);
+  }
+
+  /* ─── Buttons ─── */
+  .btn-primary {
+    @apply relative px-6 py-3 rounded-xl font-semibold text-sm tracking-wide
+           transition-all duration-300 overflow-hidden;
+    background: linear-gradient(135deg, #2892ff, #0a5be3);
+    color: white;
+    box-shadow: 0 4px 15px rgba(40, 146, 255, 0.3);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 6px 25px rgba(40, 146, 255, 0.5);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* ─── Custom Range Slider ─── */
+  .slider-quantum {
+    @apply w-full h-2 rounded-full appearance-none cursor-pointer;
+    background: linear-gradient(to right, #1a2235, #243049);
+  }
+  .slider-quantum::-webkit-slider-thumb {
+    @apply appearance-none w-5 h-5 rounded-full cursor-pointer;
+    background: linear-gradient(135deg, #2892ff, #0a5be3);
+    box-shadow: 0 0 10px rgba(40, 146, 255, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.2s;
+  }
+  .slider-quantum::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 20px rgba(40, 146, 255, 0.7);
+    transform: scale(1.1);
+  }
+  .slider-quantum::-moz-range-thumb {
+    @apply w-5 h-5 rounded-full cursor-pointer border-0;
+    background: linear-gradient(135deg, #2892ff, #0a5be3);
+    box-shadow: 0 0 10px rgba(40, 146, 255, 0.5);
+  }
+
+  /* ─── Scrollbar ─── */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0f1e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #243049;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2892ff;
+  }
+
+  /* ─── Loading Skeleton ─── */
+  .skeleton {
+    @apply rounded-lg;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 25%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.04) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+/* ─── Background Grid Pattern ─── */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ─── Plotly Overrides for Dark Theme ─── */
+.js-plotly-plot .plotly .modebar {
+  background: transparent !important;
+}
+.js-plotly-plot .plotly .modebar-btn svg {
+  fill: #6b7280 !important;
+}
+.js-plotly-plot .plotly .modebar-btn:hover svg {
+  fill: #2892ff !important;
+}
